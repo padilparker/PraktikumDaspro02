@@ -23,6 +23,13 @@ public class Kafe02 {
         System.out.println("=============================");
         System.out.println("Silahkan pilih menu yang Anda inginkan.");
     }
+    
+    static int hitungTotalHargaNoAbsen(int pilihanMenu, int banyakItem) {
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+        
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
+    }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -37,6 +44,7 @@ public class Kafe02 {
         int jamKunjung = sc.nextInt();
 
         System.out.println();
+
         Menu(nama, isMember, jamKunjung);
     }
 }
