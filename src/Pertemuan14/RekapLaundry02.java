@@ -4,18 +4,27 @@ import java.util.Scanner;
 
 public class RekapLaundry02 {
 
-    static void inputBerat(int[][] data, String[] layanan, String[] hari, Scanner sc) {
+    static void inputData(int[][] data, String[] layanan, int[] harga, String[] hari, Scanner sc) {
         for (int i = 0; i < layanan.length; i++) {
-            System.out.println("Input berat " + layanan[i] + ":");
+            System.out.print("Nama layanan ke-" + (i + 1) + ": ");
+            layanan[i] = sc.nextLine();
+            System.out.print("Harga/kg: ");
+            harga[i] = sc.nextInt();
             for (int j = 0; j < hari.length; j++) {
-                System.out.print("  " + hari[j] + ": ");
+                System.out.print("  Berat " + hari[j] + ": ");
                 data[i][j] = sc.nextInt();
             }
+            sc.nextLine();
         }
     }
 
     static void tampilData(int[][] data, String[] layanan, int[] harga, String[] hari) {
-        System.out.println("\nLayanan\t\tHarga\tSenin\tSelasa\tRabu\tKamis\tJumat\tSabtu");
+        System.out.print("\nLayanan\t\tHarga\t");
+        for (String h : hari) {
+            System.out.print(h + "\t");
+        }
+        System.out.println();
+
         for (int i = 0; i < layanan.length; i++) {
             System.out.print(layanan[i] + "\t" + harga[i] + "\t");
             for (int j = 0; j < hari.length; j++) {
@@ -76,16 +85,22 @@ public class RekapLaundry02 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        String[] layanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-        int[] harga = {6000, 8000, 5000, 12000};
-        String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
-        int[][] data = {
-            {12, 15, 10, 18, 20, 25},
-            {20, 18, 22, 15, 30, 35},
-            {8,   5, 10,  7,  6, 12},
-            {3,   6,  2,  5,  8, 10}
-        };
+        System.out.print("Jumlah layanan: ");
+        int jmlLayanan = sc.nextInt();
+        System.out.print("Jumlah hari: ");
+        int jmlHari = sc.nextInt();
+        sc.nextLine();
 
+        String[] layanan = new String[jmlLayanan];
+        int[] harga = new int[jmlLayanan];
+        String[] hari = new String[jmlHari];
+        int[][] data = new int[jmlLayanan][jmlHari];
+
+        for (int j = 0; j < jmlHari; j++) {
+            hari[j] = "Hari ke-" + (j + 1);
+        }
+
+        inputData(data, layanan, harga, hari, sc);
         tampilData(data, layanan, harga, hari);
 
         System.out.println("\nTotal berat per layanan:");
