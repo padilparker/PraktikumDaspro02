@@ -1,38 +1,34 @@
 package Pertemuan14;
 
-import java.util.Scanner;
-
 public class HitungBalok02 {
-     static int hitungLuas(int pjg, int lb) {
-        int luas = pjg * lb;
-        return luas;
+    static int hitungLuas(int pjg, int lb) {
+        return pjg * lb;
     }
 
     static int hitungVolume(int tinggi, int a, int b) {
-        int volume = hitungLuas(a, b) * tinggi;
-        return volume;
+        return hitungLuas(a, b) * tinggi;
+    }
+
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
     }
 
     public static void main(String[] args) {
+        int[][] ukuranBalok = {
+            {4, 3, 5},
+            {6, 4, 2},
+            {10, 5, 3}
+        };
 
-        Scanner sc = new Scanner(System.in);
+        for (int i = 0; i < ukuranBalok.length; i++) {
+            int p = ukuranBalok[i][0];
+            int l = ukuranBalok[i][1];
+            int t = ukuranBalok[i][2];
 
-        int p, l, t, L, vol;
+            int lp = hitungLuasPermukaanBalok(p, l, t);
+            int vol = hitungVolume(t, p, l);
 
-        System.out.print("Masukkan panjang: ");
-        p = sc.nextInt();
-
-        System.out.print("Masukkan lebar: ");
-        l = sc.nextInt();
-
-        System.out.print("Masukkan tinggi: ");
-        t = sc.nextInt();
-
-        L = hitungLuas(p, l);
-        System.out.println("Luas Persegi Panjang adalah: " + L);
-
-        vol = hitungVolume(t, p, l);
-        System.out.println("Volume Balok adalah: " + vol);
-
+            System.out.println("Balok " + (i + 1) + " (" + p + "x" + l + "x" + t + ") -> Luas Permukaan: " + lp + ", Volume: " + vol);
+        }
     }
 }
