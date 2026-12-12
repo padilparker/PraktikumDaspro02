@@ -43,8 +43,7 @@ public class NilaiKelompok02 {
 
                 double rataNilai = totalNilai / jumlahPenilai;
 
-                System.out.println("Kelompok " + nomorKelompok
-                        + ": nilai rata-rata = " + rataNilai);
+                System.out.println("Kelompok " + nomorKelompok + ": nilai rata-rata = " + rataNilai);
 
                 if (rataNilai > rataTertinggi) {
                     rataTertinggi = rataNilai;
