@@ -24,7 +24,7 @@ public class Tugas03 {
         int nomorToko = 1;
 
         while (nomorToko <= jumlahToko) {
-            System.out.println("\nToko " + nomorToko);
+            System.out.println("Toko " + nomorToko);
 
             int jumlahPelanggan;
 
@@ -45,8 +45,7 @@ public class Tugas03 {
                 int jumlahBarang;
 
                 do {
-                    System.out.print("Jumlah barang pelanggan "
-                            + pelanggan + ": ");
+                    System.out.print("Jumlah barang pelanggan " + pelanggan + ": ");
                     jumlahBarang = sc.nextInt();
 
                     if (jumlahBarang < 0) {
@@ -59,9 +58,7 @@ public class Tugas03 {
                 pelanggan++;
             }
 
-            System.out.println("Toko " + nomorToko
-                    + " - pelanggan: " + jumlahPelanggan
-                    + ", total barang: " + totalBarangToko);
+            System.out.println("Toko " + nomorToko + " - pelanggan: " + jumlahPelanggan + ", total barang: " + totalBarangToko);
 
             totalSeluruhToko += totalBarangToko;
 
